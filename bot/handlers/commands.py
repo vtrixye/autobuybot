@@ -26,8 +26,3 @@ async def cmd_start(message:Message, session: AsyncSession):
     keyboard = await kb.main_menu(session=session, user_id = message.from_user.id)
     await message.bot.delete_message(chat_id=message.chat.id, message_id=message.message_id)
     await message.answer(text=text, parse_mode="HTML", reply_markup=keyboard)
-
-@user_commands_router.message(Command('business'))
-async def business(message: Message):
-    await message.business_connection_id
-    await message.sender_business_bot

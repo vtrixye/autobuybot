@@ -153,6 +153,3 @@ Recipient: {recipient}"""
         
         return """<b>Admin List</b>\n\n""" + "\n".join(admin_list)
     
-
-    # async def history(session: AsyncSession, user_id: int) -> str:
-    #     user = await session.get(User, user_id)

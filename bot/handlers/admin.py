@@ -96,6 +96,6 @@ async def delete_ticket(callback: CallbackQuery, session: AsyncSession):
     await callback.bot.delete_message(chat_id=ADMIN_GROUP_ID, message_id=ticket.admin_msg_id)
     await orm_delete_ticket(session=session, ticket_id=ticket_id)
     await callback.answer("Тикет удален из базы данных")
-
+    
 
 
