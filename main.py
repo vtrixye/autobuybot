@@ -1,6 +1,7 @@
 import asyncio
+import os
+from dotenv import load_dotenv
 from aiogram import Bot, Dispatcher
-from config import TOKEN
 
 from bot.handlers import routers
 from database import drop_db, create_db, session_maker
@@ -9,8 +10,10 @@ from bot.middlewares import DataBaseSession
 from logger import get_logger
 from manager import TaskManager
 
+load_dotenv()
+
 logger = get_logger("main")
-bot = Bot(token=TOKEN)
+bot = Bot(token=os.getenv("TOKEN"))
 dp = Dispatcher()
 task_manager = TaskManager(bot)
 

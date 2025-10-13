@@ -1,3 +1,4 @@
+import os
 from aiogram.filters import CommandStart, Command, CommandObject, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message,LabeledPrice, PreCheckoutQuery, CallbackQuery
@@ -9,7 +10,11 @@ from database.orm_query import *
 from bot.filters import ChatTypeFilter, IsAdmin, IsBlocked
 import bot.keyboards as kb
 from bot.menu_texts import Texts
-from config import ADMIN_GROUP_ID
+from dotenv import load_dotenv
+
+load_dotenv()
+
+ADMIN_GROUP_ID = os.getenv("ADMIN_GROUP_ID")
 
 admin_router=Router()
 admin_router.message.filter(ChatTypeFilter(['private', 'group']),IsAdmin())

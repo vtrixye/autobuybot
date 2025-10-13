@@ -1,3 +1,4 @@
+import os
 from aiogram.filters import CommandStart, Command, CommandObject, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message, CallbackQuery, ContentType
@@ -12,7 +13,11 @@ from bot.filters import ChatTypeFilter, IsAdmin, IsBlocked
 import bot.keyboards as kb
 from bot.menu_texts import Texts
 from manager import TaskManager
-from config import ADMIN_GROUP_ID, ANTI_SPAM_MINUTES
+from dotenv import load_dotenv
+
+load_dotenv()
+
+ADMIN_GROUP_ID = os.getenv("ADMIN_GROUP_ID")
 
 user_callback_router=Router()
 user_callback_router.message.filter(ChatTypeFilter(['private']), IsBlocked())
@@ -251,7 +256,7 @@ async def support(callback: CallbackQuery, state: FSMContext, session: AsyncSess
         last_ticket_naive = last_ticket.replace(tzinfo=None) if last_ticket.tzinfo else last_ticket
         now_naive = datetime.now().replace(tzinfo=None)
         time_diff = now_naive - last_ticket_naive
-        if time_diff < timedelta(minutes=ANTI_SPAM_MINUTES):
+        if time_diff < timedelta(minutes=60):
             return await callback.answer(f"⏳ Try again later",show_alert=True)
 
     text = Texts.support()
