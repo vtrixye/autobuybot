@@ -8,7 +8,6 @@ from logger import get_logger
 logger = get_logger(__name__)
 
 class Texts:
-    # ========== Синхронные методы (без БД) ==========
     @staticmethod
     def main_menu() -> str:
         return """<b>Main Menu</b>
@@ -62,7 +61,6 @@ Examples:
 <code>123456789 -50</code> - Subtract 50
 <code>123456789 200</code> - Set to 200"""
 
-    # ========== Асинхронные методы (с БД) ==========
     @classmethod
     async def profile_menu(cls, session: AsyncSession, user_id: int) -> str:
         user = await session.get(User, user_id)

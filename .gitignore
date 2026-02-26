@@ -2,7 +2,4 @@ __pycache__/
 .idea/
 .venv/
 logs/
-my_base.db
-logger.py
-config.py
 .env

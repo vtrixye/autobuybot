@@ -1,3 +1,4 @@
+import sys
 import asyncio
 import os
 from dotenv import load_dotenv
@@ -21,9 +22,13 @@ for router in routers:
     dp.include_router(router)
 
 async def on_startup():
-    logger.info('Бот запущен')
-    await create_db()
+    try:
+        await create_db()
+    except Exception as e:
+        logger.error(f'Не удалось подключиться к базе данных\n{e}')
+        sys.exit(1)
     await task_manager.start_all_tasks()
+    logger.info('Бот запущен')
 
 async def on_shutdown():
     await task_manager.stop_all_tasks()

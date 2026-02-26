@@ -177,9 +177,11 @@ async def supply_state(message: Message, state: FSMContext, session: AsyncSessio
 @user_callback_router.callback_query(F.data.startswith('edit_deposit_'))
 async def edit_deposit(callback: CallbackQuery, state:FSMContext, session: AsyncSession):
     task_id = int(callback.data.split('_')[-1])
+    task = await session.get(Task, task_id)
+    user = await session.get(User, task.user_id)
     await state.update_data(task_id=task_id, mes_id=callback.message.message_id)
     await callback.message.edit_text(
-        text=f'Set the budget for this task',
+        text=f"Set the budget for this task\nAvailable balance: {user.balance}",
         reply_markup=kb.back_button(callback=f'get_task_{task_id}')
     )
     await callback.answer()
